@@ -128,3 +128,15 @@ body[data-city=""] .photo-bg { background-size: max(100vw, 31.6rem) auto; backgr
 .watch li { margin-top: .4rem; }
 .watch li::marker { color: var(--accent); }
 .fold .watch { margin-top: 0; }
+
+/* 첫 화면 왼쪽 위의 준비할 것 버튼과 체크 목록 */
+.home { padding-top: .75rem; gap: .9rem; }
+.todo-open { align-self: flex-start; min-height: 2.75rem; padding: 0 1rem; border-radius: 1.4rem; background: var(--ink); color: var(--bg); font-size: 1rem; font-weight: 700; }
+.todo { margin-top: 1.4rem; }
+.todo h3 { font-size: 1.2rem; color: var(--accent); }
+.todo ul { list-style: none; padding: 0; margin-top: .3rem; }
+.todo li { border-bottom: 1px solid var(--line); }
+.todo label { display: grid; grid-template-columns: 1.6rem 1fr; gap: .8rem; padding: .75rem 0; cursor: pointer; }
+.todo input { width: 1.5rem; height: 1.5rem; margin: .15rem 0 0; accent-color: var(--see); }
+.todo small { display: block; font-size: 1.02rem; line-height: 1.5; color: var(--soft); }
+.todo input:checked + span { opacity: .55; text-decoration: line-through; }

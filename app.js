@@ -15,6 +15,7 @@
 
   const homeView = () => `
     <main class="page home">
+      <button class="todo-open" data-todo aria-haspopup="dialog">준비할 것</button>
       <div><h1 tabindex="-1">우리 가족의<br>행복한 중국 여행</h1>
       <p class="dates">2026년 12월 26일 ~ 2027년 1월 2일${GUIDE ? " · 가이드용" : ""}</p></div>
       <img class="family" src="img/family1.jpg" alt="바다를 배경으로 함께 찍은 가족 사진">
@@ -117,10 +118,33 @@
     </div>`;
   }
 
-  function openSheet(it) {
+  const CHECKED_KEY = "china-trip-checked";
+  function readChecked() {
+    try { return new Set(JSON.parse(localStorage.getItem(CHECKED_KEY)) || []); } catch { return new Set(); }
+  }
+  function saveChecked(ids) {
+    try { localStorage.setItem(CHECKED_KEY, JSON.stringify(ids)); } catch (err) { console.warn("체크를 저장하지 못함", err); }
+  }
+  const leftText = (left) => (left ? `${left}개 남았어요` : "모두 끝났어요");
+
+  function todoView() {
+    const checked = readChecked();
+    const left = CHECKLIST.flatMap((g) => g.items).filter((x) => !checked.has(x.id)).length;
+    return `
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+      <div class="sheet-top"><b class="left" aria-live="polite">${leftText(left)}</b><button class="close" data-close>닫기</button></div>
+      <h2 id="sheet-title" tabindex="-1">미리 준비할 것</h2>
+      ${CHECKLIST.map((g) => `<section class="todo"><h3>${esc(g.title)}</h3><ul>${g.items.map((x) => `
+        <li><label><input type="checkbox" value="${x.id}"${checked.has(x.id) ? " checked" : ""}>
+          <span><b>${esc(x.b)}</b><small>${esc(x.x)}</small></span></label></li>`).join("")}</ul></section>`).join("")}
+      <p class="credit">체크한 내용은 이 휴대폰에만 저장돼요.</p>
+    </div>`;
+  }
+
+  function openSheet(html) {
     const veil = document.createElement("div");
     veil.className = "veil";
-    veil.innerHTML = sheetView(it);
+    veil.innerHTML = html;
     document.body.append(veil);
     document.body.classList.add("locked");
     app.inert = true;
@@ -165,7 +189,8 @@
       if (!first) app.querySelector("h1").focus({ preventScroll: true });
     }
     const item = day && n !== undefined && day.items[Number(n)];
-    if (item && opens(item)) { opener = Number(n); openSheet(item); }
+    if (item && opens(item)) { opener = Number(n); openSheet(sheetView(item)); }
+    if (c === "todo") openSheet(todoView());
   }
 
   async function copy(button) {
@@ -193,8 +218,15 @@
     if (!b) { if (e.target.classList.contains("veil")) leaveSheet(); return; }
     if (b.dataset.go !== undefined) location.hash = b.dataset.go;
     else if (b.dataset.item) { pushedSheet = true; location.hash = `${shown}/${b.dataset.item}`; }
+    else if ("todo" in b.dataset) { pushedSheet = true; location.hash = "todo"; }
     else if (b.dataset.copy) copy(b);
     else if ("close" in b.dataset) leaveSheet();
+  });
+  document.addEventListener("change", (e) => {
+    if (!e.target.matches(".todo input")) return;
+    const boxes = [...document.querySelectorAll(".veil.on .todo input")];
+    saveChecked(boxes.filter((x) => x.checked).map((x) => x.value));
+    document.querySelector(".veil.on .left").textContent = leftText(boxes.filter((x) => !x.checked).length);
   });
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && document.querySelector(".veil.on")) leaveSheet();
