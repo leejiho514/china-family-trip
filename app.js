@@ -30,7 +30,7 @@
       <ul class="days">${cityDays(city).map((d) => `
         <li><button data-go="${city}/${d.id}"><b>${d.d}<i>${d.w}요일</i></b><span>${esc(d.title)}</span></button></li>`).join("")}
       </ul>
-      <img class="second" src="img/family2.jpg" alt="여수에서 함께 찍은 가족 사진" loading="lazy">
+      <img class="second" src="${CITIES[city].family}" alt="${CITIES[city].alt}" loading="lazy">
       <p class="credit">배경 사진: ${city === "suzhou" ? "Chinatravelsavvy, CC BY-SA 3.0" : "Daniel Lu, CC BY-SA 4.0"}, Wikimedia Commons (크기 조정)</p>
     </main>`;
 
