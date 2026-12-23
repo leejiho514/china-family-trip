@@ -216,7 +216,7 @@ const DAYS = [
 ];
 
 const CITIES = {
-  suzhou: { n: "쑤저우", z: "苏州", sub: "12/26 ~ 12/29", img: "img/suzhou.jpg", bg: "img/suzhou-night.jpg", family: "img/family2.jpg", alt: "여수에서 함께 찍은 가족 사진" },
+  suzhou: { n: "쑤저우", z: "苏州", sub: "12/26 ~ 12/29", img: "img/suzhou-night.jpg", bg: "img/suzhou-night.jpg", family: "img/family2.jpg", alt: "여수에서 함께 찍은 가족 사진" },
   shanghai: { n: "상하이", z: "上海", sub: "12/29 ~ 1/2", img: "img/shanghai.jpg", bg: "img/shanghai.jpg", family: "img/family3.jpg", alt: "홍콩 바닷가에서 함께 찍은 가족 사진" },
 };
 

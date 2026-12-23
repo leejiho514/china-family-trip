@@ -16,7 +16,7 @@
   const homeView = () => `
     <main class="page home">
       <button class="todo-open" data-todo aria-haspopup="dialog">준비할 것</button>
-      <div><h1 tabindex="-1">우리 가족의<br>행복한 중국 여행</h1>
+      <div><h1 tabindex="-1">지호네 가족의<br>행복한 중국 여행</h1>
       <p class="dates">2026년 12월 26일 ~ 2027년 1월 2일${GUIDE ? " · 가이드용" : ""}</p></div>
       <img class="family" src="img/family1.jpg" alt="바다를 배경으로 함께 찍은 가족 사진">
       <nav class="cities">${Object.entries(CITIES).map(([id, c]) => `
@@ -34,7 +34,7 @@
         <li><button data-go="${city}/${d.id}"><b>${d.d}<i>${d.w}요일</i></b><span>${esc(d.title)}</span></button></li>`).join("")}
       </ul>
       <img class="second" src="${CITIES[city].family}" alt="${CITIES[city].alt}" loading="lazy">
-      <p class="credit">배경 사진: ${city === "suzhou" ? "진지호 야경, David290, CC BY-SA 4.0 (색 조정). 첫 화면 정원: Chinatravelsavvy, CC BY-SA 3.0" : "Daniel Lu, CC BY-SA 4.0"}, Wikimedia Commons (크기 조정)</p>
+      <p class="credit">배경 사진: ${city === "suzhou" ? "진지호 야경, David290, CC BY-SA 4.0 (색 조정)" : "Daniel Lu, CC BY-SA 4.0"}, Wikimedia Commons (크기 조정)</p>
     </main>`;
 
   function dayView(city, day) {

@@ -95,6 +95,7 @@ h1, h2, h3, p, ul, ol, dl, dd { margin: 0; }
 .credit { margin-top: 2rem; font-size: .82rem; color: var(--soft); line-height: 1.5; }
 
 @media (prefers-reduced-motion: reduce) { :root { --fade: 1ms; } }
+.city[data-photo="suzhou"] { background-size: 230%; background-position: 45% 58%; }
 .city[data-photo="shanghai"] { background-size: 190%; background-position: 22% 45%; }
 
 /* 첫 화면은 가운데를 가족 사진이 가리므로, 만리장성을 제목 뒤와 버튼 뒤에 한 번씩 놓고 가운데로 갈수록 흐려지게 한다. */
