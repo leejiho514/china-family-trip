@@ -9,6 +9,7 @@
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ESCAPES[c]);
   const cityDays = (city) => DAYS.filter((d) => d.city.includes(city));
   const time = (it) => (it.e ? `${it.t} ~ ${it.e}` : it.t);
+  const opens = (it) => (GUIDE ? Boolean(it.p || it.g) : Boolean(it.p) && !it.plain);
   let shown = null;
   let opener = null;
 
@@ -44,8 +45,9 @@
       <div class="top"><button class="back" data-go="${city}">${CITIES[city].n} 날짜</button></div>
       <header class="head"><h1 tabindex="-1">${day.d} ${day.w}요일</h1><p>${esc(day.title)}</p></header>
       <ol class="plan">${day.items.map((it, n) => `
-        <li class="k-${it.k}"><button data-item="${n}" aria-haspopup="dialog"><time>${it.t}</time>
-          <span><span class="kind">${KIND[it.k]}${it.by && MOVES[it.by] ? ` · ${MOVES[it.by].n}` : ""}</span><strong>${esc(it.x)}</strong></span></button></li>`).join("")}
+        <li class="k-${it.k}">${opens(it) ? `<button class="row" data-item="${n}" aria-haspopup="dialog">` : `<div class="row">`}<time>${it.t}</time>
+          <span><span class="kind">${KIND[it.k]}${it.by && MOVES[it.by] ? ` · ${MOVES[it.by].n}` : ""}</span><strong>${esc(it.x)}</strong>
+          ${!opens(it) && it.n ? `<span class="note">${esc(it.n)}</span>` : ""}</span>${opens(it) ? `<i class="go" aria-hidden="true">›</i></button>` : "</div>"}</li>`).join("")}
       </ol>
       <nav class="daynav">${nav(list[i - 1], "전날")}${nav(list[i + 1], "다음 날")}</nav>
     </main>`;
@@ -53,48 +55,67 @@
 
   const copyButton = (text) => `<button class="copy" data-copy="${esc(text)}"><span lang="zh-CN">${esc(text)}</span><em>복사</em></button>`;
   const fact = (label, value) => (value ? `<div><dt>${label}</dt><dd>${esc(value)}</dd></div>` : "");
-  const phrases = (list) => (list && list.length ? `<h4>직원에게 보여 줄 말</h4><ul class="say">${list.map(([zh, ko]) =>
+  const paragraph = (value) => (value ? `<p>${esc(value)}</p>` : "");
+  const firstSentence = (value) => (value ? (value.match(/^.*?요\./) || [value])[0] : "");
+  // 긴 설명은 제목만 보이고, 누르면 펼쳐진다.
+  const fold = (label, html) => (html ? `<details class="fold"><summary>${label}</summary><div>${html}</div></details>` : "");
+  const phraseList = (list) => (list && list.length ? `<ul class="say">${list.map(([zh, ko]) =>
     `<li><b lang="zh-CN">${esc(zh)}</b><small>${esc(ko)}</small></li>`).join("")}</ul>` : "");
-  const section = (label, value) => (value ? `<h4>${label}</h4><p>${esc(value)}</p>` : "");
+  const photo = (key, alt) => (PHOTOS[key] ? `<img class="shot" src="img/p/${key}.jpg" alt="${esc(alt)}">` : "");
+
+  const watchOut = (...keys) => {
+    const tips = keys.flatMap((key) => CONFUSING[key] || []);
+    return tips.length ? `<div class="watch"><h4>헷갈리기 쉬운 점</h4><ul>${tips.map((tip) => `<li>${esc(tip)}</li>`).join("")}</ul></div>` : "";
+  };
 
   function moveBlock(it) {
     const m = MOVES[it.by];
     if (!m || !m.how.length) return "";
-    return `<section class="block"><h3>${m.n} 타는 법${it.km ? ` (${esc(it.km)})` : ""}</h3>
-      <ol class="steps">${m.how.map((h) => `<li>${esc(h)}</li>`).join("")}</ol>
-      ${m.pay ? `<h4>요금</h4><p>${esc(m.pay)}</p>` : ""}
-      ${phrases(m.q)}</section>`.replace("걷기 타는 법", "걸어가는 법").replace("비행기 타는 법", "준비할 것");
+    const label = { walk: "걸어가는 법", plane: "준비할 것" }[it.by] || `${m.n} 타는 법`;
+    return fold(label, `<ol class="steps">${m.how.map((h) => `<li>${esc(h)}</li>`).join("")}</ol>${paragraph(m.pay)}`)
+      + (GUIDE ? fold("보여 줄 중국어", phraseList(m.q)) : "");
   }
 
-  function placeBlock(id, it) {
+  function placeBlock(id, it, isFirst) {
     const p = PLACES[id];
-    const destination = it.k === "move";
-    const label = GUIDE ? "고덕지도 검색어" : "지도에서 찾을 이름";
-    const more = !destination || GUIDE;
-    return `<section class="block"><h3>${destination && it.by !== "plane" ? "가는 곳: " : ""}${esc(p.n)}</h3>
+    const going = it.k === "move";
+    return `<section class="block">
+      ${isFirst ? "" : photo(id, p.n)}
+      <h3>${esc(p.n)}</h3>
+      ${going ? "" : `<p>${esc(firstSentence(p.y))}</p>`}
       <dl class="facts">
-        ${more ? fact(it.k === "eat" ? "먹을 것" : "볼 것", p.w) : ""}
-        ${more ? fact("가격", p.c) : ""}
-        ${GUIDE ? fact("주소", p.a) : ""}
-        <div><dt>${label}</dt><dd>${copyButton(p.z)}</dd></div>
+        ${going ? "" : fact(it.k === "eat" ? "먹을 것" : "볼 것", p.w) + fact("가격", p.c)}
+        <div><dt>지도에서 찾을 이름</dt><dd>${copyButton(p.z)}</dd></div>
       </dl>
-      ${section(it.k === "move" ? "도착해서" : "가는 법과 이용 방법", p.h)}
-      ${GUIDE && !destination ? section("유명한 이유", p.y) + section("역사와 이야기", p.s) : !destination ? section("이런 곳이에요", p.y) : ""}
-      ${GUIDE && !destination || (GUIDE && !p.y) ? phrases(p.q) : ""}
-      ${GUIDE && p.u && !destination ? `<p class="unsure"><b>확인하지 못한 점</b><br>${esc(p.u)}</p>` : ""}
+      ${watchOut(id)}
+      ${going ? moveBlock(it) : ""}
+      ${GUIDE ? fold(going ? "도착해서" : "가는 법", paragraph(p.h) + (p.a ? `<p>주소: ${esc(p.a)}</p>` : "")) : ""}
+      ${GUIDE && !going ? fold("유명한 이유와 역사", paragraph(p.y) + paragraph(p.s)) : ""}
+      ${GUIDE && !(going && p.y) ? fold("보여 줄 중국어", phraseList(p.q)) : ""}
+      ${GUIDE && !going ? fold("확인하지 못한 점", paragraph(p.u)) : ""}
     </section>`;
   }
 
-  const sheetView = (it) => `
+  function sheetView(it) {
+    const places = it.p || [];
+    const cover = it.img || places[0];
+    const used = [...new Set([cover, ...places])].filter((key) => PHOTOS[key]);
+    const credits = used.map((key) => `${PHOTOS[key].by} (${PHOTOS[key].lic})`).join(", ");
+    const km = it.km ? ` · ${it.km}` : "";
+    return `
     <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
       <div class="sheet-top"><time>${time(it)}</time><button class="close" data-close>닫기</button></div>
+      ${photo(cover, places[0] ? PLACES[places[0]].n : it.x)}
       <h2 id="sheet-title" tabindex="-1">${esc(it.x)}</h2>
+      ${it.k === "move" ? `<p class="how-go">${MOVES[it.by].n}${esc(km)}</p>` : ""}
       ${it.n ? `<p class="lead">${esc(it.n)}</p>` : ""}
       ${GUIDE && it.g ? `<p class="unsure"><b>가이드 메모</b><br>${esc(it.g)}</p>` : ""}
-      ${it.k === "move" ? moveBlock(it) : ""}
-      ${(it.p || []).map((id) => placeBlock(id, it)).join("")}
-      ${!it.n && !it.p && !(GUIDE && it.g) ? `<p class="lead">${it.k === "eat" ? "편하게 드세요." : "따로 준비할 것은 없어요."}</p>` : ""}
+      ${places.map((id, i) => placeBlock(id, it, i === 0)).join("")}
+      ${it.k === "move" ? fold(`${MOVES[it.by].n}에서 헷갈리기 쉬운 점`, watchOut(it.by).replace("<h4>헷갈리기 쉬운 점</h4>", "")) : ""}
+      ${it.k === "eat" ? fold("식당에서 헷갈리기 쉬운 점", watchOut("eat").replace("<h4>헷갈리기 쉬운 점</h4>", "")) : ""}
+      ${credits ? `<p class="credit">사진: ${esc(credits)}, Wikimedia Commons. 음식과 가게 사진은 참고용이에요.</p>` : ""}
     </div>`;
+  }
 
   function openSheet(it) {
     const veil = document.createElement("div");
@@ -144,7 +165,7 @@
       if (!first) app.querySelector("h1").focus({ preventScroll: true });
     }
     const item = day && n !== undefined && day.items[Number(n)];
-    if (item) { opener = Number(n); openSheet(item); }
+    if (item && opens(item)) { opener = Number(n); openSheet(item); }
   }
 
   async function copy(button) {

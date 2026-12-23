@@ -57,7 +57,7 @@ h1, h2, h3, p, ul, ol, dl, dd { margin: 0; }
 
 /* 일정표 */
 .plan { list-style: none; padding: 0; border-top: 1px solid var(--line); }
-.plan button { width: 100%; display: grid; grid-template-columns: 4.1rem 1fr; gap: .75rem; padding: .85rem 0; min-height: 3.75rem; border-bottom: 1px solid var(--line); align-items: baseline; }
+.plan .row { width: 100%; display: grid; grid-template-columns: 4.1rem 1fr auto; gap: .75rem; padding: .85rem 0; min-height: 3.75rem; border-bottom: 1px solid var(--line); align-items: baseline; }
 .plan time { font-variant-numeric: tabular-nums; font-weight: 700; }
 .plan .kind { font-size: .95rem; font-weight: 700; color: var(--c); display: block; line-height: 1.4; }
 .plan strong { font-size: 1.22rem; line-height: 1.4; font-weight: 700; display: block; }
@@ -101,3 +101,30 @@ body[data-city=""] { --photo: .36; }
 body[data-city=""] .photo-bg { background-size: max(100vw, 31.6rem) auto; background-repeat: no-repeat; background-position: 80% 0, 30% 100%; -webkit-mask-image: linear-gradient(#000 24%, transparent 40%, transparent 62%, #000 82%); mask-image: linear-gradient(#000 24%, transparent 40%, transparent 62%, #000 82%); }
 .home .dates { color: var(--ink); font-weight: 600; }
 .home .credit { margin-top: 0; color: var(--ink); text-align: center; font-size: .72rem; }
+
+/* 세부 안내의 사진과 접었다 펴는 설명 */
+.shot { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 18px; background: var(--line); }
+.sheet-top + .shot { margin-top: 1rem; }
+.block .shot { margin-bottom: 1rem; }
+.how-go { color: var(--accent); font-weight: 700; }
+.fold { border-top: 1px solid var(--line); }
+.facts + .fold { margin-top: 1.25rem; }
+.fold:last-of-type { border-bottom: 1px solid var(--line); }
+.fold summary { list-style: none; cursor: pointer; min-height: 3.4rem; display: flex; align-items: center; justify-content: space-between; font-weight: 700; }
+.fold summary::-webkit-details-marker { display: none; }
+.fold summary::after { content: "펼치기"; color: var(--accent); font-size: 1rem; }
+.fold[open] summary::after { content: "접기"; }
+.fold > div { padding-bottom: 1.1rem; }
+.fold[open] > div { animation: appear var(--fade) ease-out both; }
+.fold p + p { margin-top: .7rem; }
+.fold .say li:first-child { margin-top: 0; }
+
+/* 누를 수 있는 일정에만 화살표가 있다. */
+.go { font-style: normal; font-size: 1.7rem; line-height: 1; color: var(--accent); align-self: center; }
+.note { display: block; color: var(--soft); font-size: 1.05rem; line-height: 1.5; margin-top: .15rem; }
+.watch { margin-top: 1.1rem; }
+.watch h4 { margin-top: 0; }
+.watch ul { padding-left: 1.2rem; }
+.watch li { margin-top: .4rem; }
+.watch li::marker { color: var(--accent); }
+.fold .watch { margin-top: 0; }

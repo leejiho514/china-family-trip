@@ -1,7 +1,9 @@
 // 한 번 열어 두면 인터넷이 없어도 보이게 한다. 인터넷이 되면 항상 새 내용을 먼저 받는다.
-const CACHE = "china-trip-v3";
+importScripts("photos.js");
+const CACHE = "china-trip-v4";
 const FILES = ["./", "index.html", "guide.html", "style.css", "data.js", "app.js",
-  "img/family1.jpg", "img/family2.jpg", "img/family3.jpg", "img/greatwall.jpg", "img/suzhou.jpg", "img/shanghai.jpg"];
+  "img/family1.jpg", "img/family2.jpg", "img/family3.jpg", "img/greatwall.jpg", "img/suzhou.jpg", "img/shanghai.jpg",
+  "photos.js", ...Object.keys(PHOTOS).map((key) => `img/p/${key}.jpg`)];
 const TIMEOUT_MS = 4000;
 
 self.addEventListener("install", (e) => {
