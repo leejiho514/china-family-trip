@@ -21,6 +21,7 @@
         <button class="city" data-go="${id}" style="background-image:url('${c.img}')" data-photo="${id}">
           <b>${c.n}</b><small>${c.sub}</small></button>`).join("")}
       </nav>
+      <p class="credit">배경 사진: 만리장성, Jakub Hałun, CC BY-SA 3.0, Wikimedia Commons (크기 조정)</p>
     </main>`;
 
   const cityView = (city) => `
@@ -122,10 +123,9 @@
     document.querySelector(".photo-bg")?.remove();
     document.body.dataset.city = city || "";
     document.querySelector('meta[name="theme-color"]').content = city === "shanghai" ? "#111b30" : "#f4f3ee";
-    if (!city) return;
     const bg = document.createElement("div");
     bg.className = "photo-bg";
-    bg.style.backgroundImage = `url('${CITIES[city].img}')`;
+    bg.style.backgroundImage = city ? `url('${CITIES[city].img}')` : "url('img/greatwall.jpg'), url('img/greatwall.jpg')";
     document.body.prepend(bg);
   }
 

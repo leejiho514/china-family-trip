@@ -95,3 +95,9 @@ h1, h2, h3, p, ul, ol, dl, dd { margin: 0; }
 
 @media (prefers-reduced-motion: reduce) { :root { --fade: 1ms; } }
 .city[data-photo="shanghai"] { background-size: 190%; background-position: 22% 45%; }
+
+/* 첫 화면은 가운데를 가족 사진이 가리므로, 만리장성을 제목 뒤와 버튼 뒤에 한 번씩 놓고 가운데로 갈수록 흐려지게 한다. */
+body[data-city=""] { --photo: .36; }
+body[data-city=""] .photo-bg { background-size: max(100vw, 31.6rem) auto; background-repeat: no-repeat; background-position: 80% 0, 30% 100%; -webkit-mask-image: linear-gradient(#000 24%, transparent 40%, transparent 62%, #000 82%); mask-image: linear-gradient(#000 24%, transparent 40%, transparent 62%, #000 82%); }
+.home .dates { color: var(--ink); font-weight: 600; }
+.home .credit { margin-top: 0; color: var(--ink); text-align: center; font-size: .72rem; }
