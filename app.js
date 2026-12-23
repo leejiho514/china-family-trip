@@ -111,7 +111,7 @@
       ${it.n ? `<p class="lead">${esc(it.n)}</p>` : ""}
       ${GUIDE && it.g ? `<p class="unsure"><b>가이드 메모</b><br>${esc(it.g)}</p>` : ""}
       ${places.map((id, i) => placeBlock(id, it, i === 0)).join("")}
-      ${it.k === "move" ? fold(`${MOVES[it.by].n}에서 헷갈리기 쉬운 점`, watchOut(it.by).replace("<h4>헷갈리기 쉬운 점</h4>", "")) : ""}
+      ${it.k === "move" && !places.includes(it.by) ? fold(`${MOVES[it.by].n}에서 헷갈리기 쉬운 점`, watchOut(it.by).replace("<h4>헷갈리기 쉬운 점</h4>", "")) : ""}
       ${it.k === "eat" ? fold("식당에서 헷갈리기 쉬운 점", watchOut("eat").replace("<h4>헷갈리기 쉬운 점</h4>", "")) : ""}
       ${credits ? `<p class="credit">사진: ${esc(credits)}, Wikimedia Commons. 음식과 가게 사진은 참고용이에요.</p>` : ""}
     </div>`;
