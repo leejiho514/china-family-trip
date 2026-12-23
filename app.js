@@ -34,7 +34,7 @@
         <li><button data-go="${city}/${d.id}"><b>${d.d}<i>${d.w}요일</i></b><span>${esc(d.title)}</span></button></li>`).join("")}
       </ul>
       <img class="second" src="${CITIES[city].family}" alt="${CITIES[city].alt}" loading="lazy">
-      <p class="credit">배경 사진: ${city === "suzhou" ? "Chinatravelsavvy, CC BY-SA 3.0" : "Daniel Lu, CC BY-SA 4.0"}, Wikimedia Commons (크기 조정)</p>
+      <p class="credit">배경 사진: ${city === "suzhou" ? "진지호 야경, David290, CC BY-SA 4.0 (색 조정). 첫 화면 정원: Chinatravelsavvy, CC BY-SA 3.0" : "Daniel Lu, CC BY-SA 4.0"}, Wikimedia Commons (크기 조정)</p>
     </main>`;
 
   function dayView(city, day) {
@@ -86,7 +86,7 @@
       ${going ? "" : `<p>${esc(firstSentence(p.y))}</p>`}
       <dl class="facts">
         ${going ? "" : fact(it.k === "eat" ? "먹을 것" : "볼 것", p.w) + fact("가격", p.c)}
-        <div><dt>지도에서 찾을 이름</dt><dd>${copyButton(p.z)}</dd></div>
+        <div><dt>지도에서 찾을 이름</dt><dd>${copyButton(p.z)}<p class="meaning">뜻: ${esc(p.zk)}</p></dd></div>
       </dl>
       ${watchOut(id)}
       ${going ? moveBlock(it) : ""}
@@ -167,10 +167,10 @@
   function paintBackground(city) {
     document.querySelector(".photo-bg")?.remove();
     document.body.dataset.city = city || "";
-    document.querySelector('meta[name="theme-color"]').content = city === "shanghai" ? "#111b30" : "#f4f3ee";
+    document.querySelector('meta[name="theme-color"]').content = city === "suzhou" ? "#2b1530" : city ? "#111b30" : "#f4f3ee";
     const bg = document.createElement("div");
     bg.className = "photo-bg";
-    bg.style.backgroundImage = city ? `url('${CITIES[city].img}')` : "url('img/greatwall.jpg'), url('img/greatwall.jpg')";
+    bg.style.backgroundImage = city ? `url('${CITIES[city].bg}')` : "url('img/greatwall.jpg'), url('img/greatwall.jpg')";
     document.body.prepend(bg);
   }
 

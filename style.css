@@ -4,7 +4,7 @@
   --eat: #a63d2a; --see: #23614f; --move: #55605b; --rest: #6b5a2e;
   --fade: 420ms;
 }
-body[data-city="shanghai"] {
+body[data-city="shanghai"], body[data-city="suzhou"] {
   --bg: #111b30; --ink: #f1efe6; --soft: #b9c1d3; --line: #35425f;
   --accent: #f0b95e; --panel: #18243d; --photo: .34;
   --eat: #f5a58c; --see: #f0b95e; --move: #b9c1d3; --rest: #c9c3e6;
@@ -86,6 +86,7 @@ h1, h2, h3, p, ul, ol, dl, dd { margin: 0; }
 .copy { width: 100%; margin-top: .75rem; padding: .7rem .9rem; border: 1px solid var(--line); border-radius: 6px; display: grid; grid-template-columns: 1fr auto; gap: .75rem; align-items: center; min-height: 3.5rem; }
 .copy span { font-size: 1.12rem; line-height: 1.45; word-break: normal; }
 .copy em { font-style: normal; font-weight: 700; color: var(--accent); white-space: nowrap; }
+.meaning { margin-top: .4rem; font-size: 1.05rem; line-height: 1.5; color: var(--soft); }
 .say { list-style: none; padding: 0; }
 .say li { margin-top: .75rem; }
 .say b { font-size: 1.45rem; line-height: 1.45; display: block; word-break: normal; }
@@ -140,3 +141,6 @@ body[data-city=""] .photo-bg { background-size: max(100vw, 31.6rem) auto; backgr
 .todo input { width: 1.5rem; height: 1.5rem; margin: .15rem 0 0; accent-color: var(--see); }
 .todo small { display: block; font-size: 1.02rem; line-height: 1.5; color: var(--soft); }
 .todo input:checked + span { opacity: .55; text-decoration: line-through; }
+
+/* 쑤저우는 상하이와 같은 밤 화면이지만 분홍·자줏빛 */
+body[data-city="suzhou"] { --bg: #2b1530; --panel: #381d3e; --line: #6a4468; --soft: #dcc3d8; --accent: #ffabc8; --photo: .42; }
