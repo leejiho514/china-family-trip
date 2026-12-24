@@ -2,7 +2,7 @@
 (() => {
   const app = document.getElementById("app");
   const GUIDE = document.body.dataset.mode === "guide";
-  const KIND = { move: "이동", eat: "식사", see: "관람", rest: "휴식" };
+  const KIND = { move: "이동", eat: "식사", see: "관람", rest: "휴식", wait: "줄 서기" };
   const FADE_MS = matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 420;
   const COPIED_MS = 1800;
   const ESCAPES = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" };
@@ -62,6 +62,7 @@
   const copyButton = (text) => `<button class="copy" data-copy="${esc(text)}"><span lang="zh-CN">${esc(text)}</span><em>복사</em></button>`;
   const fact = (label, value) => (value ? `<div><dt>${label}</dt><dd>${esc(value)}</dd></div>` : "");
   const paragraph = (value) => (value ? `<p>${esc(value)}</p>` : "");
+  const risk = (value) => (value ? `<p class="risk"><b>⚠ ${esc(value)}</b></p>` : "");
   const firstSentence = (value) => (value ? (value.match(/^.*?요\./) || [value])[0] : "");
   // 긴 설명은 제목만 보이고, 누르면 펼쳐진다.
   const fold = (label, html) => (html ? `<details class="fold"><summary>${label}</summary><div>${html}</div></details>` : "");
@@ -90,7 +91,7 @@
       <h3>${esc(p.n)}</h3>
       ${going ? "" : `<p>${esc(firstSentence(p.y))}</p>`}
       <dl class="facts">
-        ${going ? "" : fact(it.k === "eat" ? "먹을 것" : "볼 것", p.w) + fact("가격", p.c)}
+        ${going ? "" : fact(it.k === "eat" || it.k === "wait" ? "먹을 것" : "볼 것", p.w) + fact("가격", p.c)}
         <div><dt>지도에서 찾을 이름</dt><dd>${copyButton(p.z)}<p class="meaning">뜻: ${esc(p.zk)}</p></dd></div>
       </dl>
       ${watchOut(id)}
@@ -115,6 +116,7 @@
       <h2 id="sheet-title" tabindex="-1">${esc(it.x)}</h2>
       ${it.k === "move" ? `<p class="how-go">${MOVES[it.by].n}${esc(km)}</p>` : ""}
       ${it.n ? `<p class="lead">${esc(it.n)}</p>` : ""}
+      ${it.k === "move" ? "" : places.map((id) => risk(PLACES[id].r)).join("")}
       ${GUIDE && it.g ? `<p class="unsure"><b>가이드 메모</b><br>${esc(it.g)}</p>` : ""}
       ${places.map((id, i) => placeBlock(id, it, i === 0)).join("")}
       ${it.k === "move" && !places.includes(it.by) ? fold(`${MOVES[it.by].n}에서 헷갈리기 쉬운 점`, watchOut(it.by).replace("<h4>헷갈리기 쉬운 점</h4>", "")) : ""}
