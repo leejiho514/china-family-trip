@@ -181,6 +181,10 @@ body[data-city="suzhou"] .route .m-name { stroke: #44264b; }
 .map-area { position: relative; flex: 1; min-height: 0; margin: 0 -1.25rem; }
 .map-area canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; }
 .map-note { position: absolute; inset: 40% 1.5rem auto; text-align: center; }
+/* 모든 지도는 위쪽이 북쪽이다. */
+.north { position: absolute; left: .8rem; top: .8rem; padding: .25rem .7rem; border-radius: 8px; background: var(--panel); border: 1px solid var(--line); font-size: 1.05rem; pointer-events: none; }
+.route .m-north { fill: #fff; font-size: 13px; paint-order: stroke; stroke: #1d2b49; stroke-width: 3px; }
+body[data-city="suzhou"] .route .m-north { stroke: #44264b; }
 .map-tools { position: absolute; right: .8rem; bottom: .8rem; display: flex; gap: .5rem; }
 .map-tools button { width: 3.4rem; height: 3.4rem; border-radius: 10px; background: var(--panel); border: 1px solid var(--line); font-size: 1.6rem; font-weight: 700; text-align: center; line-height: 1; }
 .map-tools [data-zoom="all"] { font-size: 1.05rem; }

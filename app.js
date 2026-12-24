@@ -29,7 +29,7 @@
   const cityView = (city) => `
     <main class="page">
       <div class="top"><button class="back" data-go="">처음으로</button></div>
-      <header class="head"><h1 tabindex="-1">${CITIES[city].n} ${CITIES[city].z}</h1><p>날짜를 누르면 그날 일정이 나와요.</p></header>
+      <header class="head"><h1 tabindex="-1">${CITIES[city].n}(${CITIES[city].z})</h1><p>날짜를 누르면 그날 일정이 나와요.</p></header>
       <ul class="days">${cityDays(city).map((d) => `
         <li><button data-go="${city}/${d.id}"><b>${d.d}<i>${d.w}요일</i></b><span>${esc(d.title)}</span></button></li>`).join("")}
       </ul>
@@ -127,6 +127,7 @@
     <div class="sheet map-sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
       <div class="sheet-top"><h2 id="sheet-title" tabindex="-1">${day.d} 동선</h2><button class="close" data-close>닫기</button></div>
       <div class="map-area"><canvas aria-label="동선 지도. 들르는 순서와 장소 이름은 날짜 화면에 글로도 있어요." role="img"></canvas>
+        <b class="north">북쪽 ↑</b>
         <p class="map-note" role="status">지도를 불러오는 중이에요.</p>
         <div class="map-tools"><button data-zoom="in" aria-label="확대" disabled>+</button><button data-zoom="out" aria-label="축소" disabled>−</button><button data-zoom="all" disabled>전체</button></div>
       </div>
