@@ -145,3 +145,19 @@ body[data-city=""] .photo-bg { background-size: max(100vw, 31.6rem) auto; backgr
 
 /* 쑤저우는 상하이와 같은 밤 화면이지만 분홍·자줏빛 */
 body[data-city="suzhou"] { --bg: #2b1530; --panel: #381d3e; --line: #6a4468; --soft: #dcc3d8; --accent: #ffabc8; --photo: .42; }
+
+/* 날짜 화면의 동선 지도 */
+.route { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; margin-bottom: 1.25rem; padding: 0 .9rem; }
+.route summary { min-height: 3.25rem; display: flex; align-items: center; justify-content: space-between; font-weight: 700; font-size: 1.15rem; list-style: none; cursor: pointer; }
+.route summary::-webkit-details-marker { display: none; }
+.route summary::after { content: "펼치기"; color: var(--accent); font-size: 1rem; }
+.route[open] summary::after { content: "접기"; }
+.route h3 { font-size: 1.05rem; color: var(--soft); }
+.route-names + h3 { border-top: 1px solid var(--line); padding-top: .9rem; }
+.route svg { width: 100%; display: block; }
+.route polyline { fill: none; stroke-width: 3.5; stroke-linejoin: round; stroke-linecap: round; }
+.route circle { fill: #fff; stroke: var(--panel); stroke-width: 2; }
+.route .stay { fill: var(--accent); }
+.route text { font-size: 13.5px; font-weight: 700; fill: #1b2238; text-anchor: middle; }
+.route-key { display: flex; gap: 1rem; font-size: .95rem; }
+.route-names { columns: 2; margin: .5rem 0 1rem; padding-left: 1.6rem; font-size: 1.05rem; line-height: 1.6; }

@@ -37,6 +37,10 @@
       <p class="credit">배경 사진: ${city === "suzhou" ? "진지호 야경, David290, CC BY-SA 4.0 (색 조정)" : "Daniel Lu, CC BY-SA 4.0"}, Wikimedia Commons (크기 조정)</p>
     </main>`;
 
+  // 지도 파일을 아직 못 받았으면 지도 없이 일정만 보인다.
+  const routeMap = (id) => (typeof ROUTES !== "undefined" && ROUTES[id]
+    ? `<details class="route" open><summary>오늘의 동선</summary>${ROUTES[id]}</details>` : "");
+
   function dayView(city, day) {
     const list = cityDays(city);
     const i = list.indexOf(day);
@@ -45,6 +49,7 @@
     <main class="page">
       <div class="top"><button class="back" data-go="${city}">${CITIES[city].n} 날짜</button></div>
       <header class="head"><h1 tabindex="-1">${day.d} ${day.w}요일</h1><p>${esc(day.title)}</p></header>
+      ${routeMap(day.id)}
       <ol class="plan">${day.items.map((it, n) => `
         <li class="k-${it.k}">${opens(it) ? `<button class="row" data-item="${n}" aria-haspopup="dialog">` : `<div class="row">`}<time>${it.t}</time>
           <span><span class="kind">${KIND[it.k]}${it.by && MOVES[it.by] ? ` · ${MOVES[it.by].n}` : ""}</span><strong>${esc(it.x)}</strong>
