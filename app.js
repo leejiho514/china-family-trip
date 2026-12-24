@@ -154,7 +154,7 @@
       <h2 id="sheet-title" tabindex="-1">미리 준비할 것</h2>
       ${CHECKLIST.map((g) => `<section class="todo"><h3>${esc(g.title)}</h3><ul>${g.items.map((x) => `
         <li><label><input type="checkbox" value="${x.id}"${checked.has(x.id) ? " checked" : ""}>
-          <span><b>${esc(x.b)}</b><small>${esc(x.x)}</small></span></label></li>`).join("")}</ul></section>`).join("")}
+          <span><b>${esc(x.b)}</b>${x.x.map((t) => `<small>${esc(t)}</small>`).join("")}</span></label>${x.l ? `<a class="buy" href="${esc(x.l[1])}" target="_blank" rel="noopener">${esc(x.l[0])}</a>` : ""}</li>`).join("")}</ul></section>`).join("")}
       <p class="credit">체크한 내용은 이 휴대폰에만 저장돼요.</p>
     </div>`;
   }

@@ -141,7 +141,9 @@ body[data-city=""] .photo-bg { background-size: max(100vw, 31.6rem) auto; backgr
 .todo li { border-bottom: 1px solid var(--line); }
 .todo label { display: grid; grid-template-columns: 1.6rem 1fr; gap: .8rem; padding: .75rem 0; cursor: pointer; }
 .todo input { width: 1.5rem; height: 1.5rem; margin: .15rem 0 0; accent-color: var(--see); }
-.todo small { display: block; font-size: 1.02rem; line-height: 1.5; color: var(--soft); }
+.todo small { position: relative; display: block; padding-left: .9rem; font-size: 1.02rem; line-height: 1.5; color: var(--soft); }
+.todo small::before { content: "·"; position: absolute; left: .15rem; font-weight: 700; }
+.todo .buy { display: inline-flex; align-items: center; min-height: 2.75rem; margin: 0 0 .8rem 2.4rem; padding: 0 1rem; border: 1px solid var(--line); border-radius: 1.4rem; color: var(--accent); font-size: 1rem; font-weight: 700; text-decoration: none; }
 .todo input:checked + span { opacity: .55; text-decoration: line-through; }
 
 /* 쑤저우는 상하이와 같은 밤 화면이지만 분홍·자줏빛 */
