@@ -1,6 +1,6 @@
 // 한 번 열어 두면 인터넷이 없어도 보이게 한다. 인터넷이 되면 항상 새 내용을 먼저 받는다.
 importScripts("photos.js");
-const CACHE = "china-trip-v13";
+const CACHE = "china-trip-v14";
 const FILES = ["./", "index.html", "guide.html", "style.css", "data.js", "routes.js", "map.js", "app.js",
   "img/family1.jpg", "img/family2.jpg", "img/family3.jpg", "img/greatwall.jpg", "img/suzhou-night.jpg", "img/shanghai.jpg",
   ...["1226-0", "1226-1", "1227-0", "1228-0", "1229-0", "1229-1", "1230-0", "1231-0", "0101-0", "0102-0"].map((id) => `map/${id}.json`),
