@@ -39,7 +39,7 @@
 
   // 지도 파일을 아직 못 받았으면 지도 없이 일정만 보인다.
   const routeMap = (id) => (typeof ROUTES !== "undefined" && ROUTES[id]
-    ? `<details class="route" open><summary>오늘의 동선</summary>${ROUTES[id]}</details>` : "");
+    ? `<details class="route" open><summary>오늘의 동선</summary>${ROUTES[id]}<p class="osm">배경 지도: © OpenStreetMap contributors, OpenFreeMap</p></details>` : "");
 
   function dayView(city, day) {
     const list = cityDays(city);
@@ -123,6 +123,16 @@
     </div>`;
   }
 
+  const bigMapView = (day) => `
+    <div class="sheet map-sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+      <div class="sheet-top"><h2 id="sheet-title" tabindex="-1">${day.d} 동선</h2><button class="close" data-close>닫기</button></div>
+      <div class="map-area"><canvas aria-label="동선 지도. 들르는 순서와 장소 이름은 날짜 화면에 글로도 있어요." role="img"></canvas>
+        <p class="map-note" role="status">지도를 불러오는 중이에요.</p>
+        <div class="map-tools"><button data-zoom="in" aria-label="확대" disabled>+</button><button data-zoom="out" aria-label="축소" disabled>−</button><button data-zoom="all" disabled>전체</button></div>
+      </div>
+      <p class="osm">두 손가락으로 벌리면 커져요. © OpenStreetMap contributors, OpenFreeMap</p>
+    </div>`;
+
   const CHECKED_KEY = "china-trip-checked";
   function readChecked() {
     try { return new Set(JSON.parse(localStorage.getItem(CHECKED_KEY)) || []); } catch { return new Set(); }
@@ -195,6 +205,11 @@
     }
     const item = day && n !== undefined && day.items[Number(n)];
     if (item && opens(item)) { opener = Number(n); openSheet(sheetView(item)); }
+    if (day && app.querySelector(`button[data-item="${/^map\d$/.test(n) ? n : ""}"]`)) {
+      opener = n;
+      openSheet(bigMapView(day));
+      BigMap.open(document.querySelector(".veil.on .map-sheet"), `${day.id}-${n.slice(3)}`, city);
+    }
     if (c === "todo") openSheet(todoView());
   }
 

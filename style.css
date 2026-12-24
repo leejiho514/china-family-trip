@@ -161,3 +161,28 @@ body[data-city="suzhou"] { --bg: #2b1530; --panel: #381d3e; --line: #6a4468; --s
 .route text { font-size: 13.5px; font-weight: 700; fill: #1b2238; text-anchor: middle; }
 .route-key { display: flex; gap: 1rem; font-size: .95rem; }
 .route-names { columns: 2; margin: .5rem 0 1rem; padding-left: 1.6rem; font-size: 1.05rem; line-height: 1.6; }
+.route svg { border-radius: 10px; background: #1d2b49; }
+body[data-city="suzhou"] .route svg { background: #44264b; }
+.route path { vector-effect: non-scaling-stroke; }
+.m-water { fill: #3f6da3; opacity: .55; } .m-park { fill: #4c8a63; opacity: .28; }
+.m-minor, .m-major { fill: none; stroke: #fff; stroke-linejoin: round; } .m-minor { stroke-width: .7; opacity: .16; } .m-major { stroke-width: 1.5; opacity: .24; }
+.route .m-name { fill: #a9cdf5; font-size: 12px; font-weight: 600; paint-order: stroke; stroke: #1d2b49; stroke-width: 3px; }
+body[data-city="suzhou"] .route .m-name { stroke: #44264b; }
+.map-open { display: block; width: 100%; }
+.route-key { align-items: center; min-height: 2.6rem; }
+.route-key em { margin-left: auto; font-style: normal; font-weight: 700; color: var(--accent); }
+.route-names { margin-top: 0; }
+.osm { font-size: .78rem; line-height: 1.5; color: var(--soft); margin: 0 0 .8rem; }
+
+/* 크게 보는 지도 */
+.map-sheet { height: 94vh; height: 94dvh; max-height: none; overflow: hidden; display: flex; flex-direction: column; padding-bottom: env(safe-area-inset-bottom); }
+.map-sheet .sheet-top { position: static; flex: none; }
+.map-sheet h2 { font-size: 1.3rem; margin: 0; }
+.map-area { position: relative; flex: 1; min-height: 0; margin: 0 -1.25rem; }
+.map-area canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+.map-note { position: absolute; inset: 40% 1.5rem auto; text-align: center; }
+.map-tools { position: absolute; right: .8rem; bottom: .8rem; display: flex; gap: .5rem; }
+.map-tools button { width: 3.4rem; height: 3.4rem; border-radius: 10px; background: var(--panel); border: 1px solid var(--line); font-size: 1.6rem; font-weight: 700; text-align: center; line-height: 1; }
+.map-tools [data-zoom="all"] { font-size: 1.05rem; }
+.map-tools button:disabled { opacity: .5; }
+.map-sheet .osm { margin: .5rem 0; }
